@@ -1,6 +1,0 @@
-{
-  "version": "0.0.1",
-  "configurations": [
-    { "name": "hike-planner-preview", "runtimeExecutable": "npm", "runtimeArgs": ["--prefix", "/Users/admin/Desktop/hike-planner", "run", "preview", "--", "--port", "4317", "--strictPort"], "port": 4317 }
-  ]
-}

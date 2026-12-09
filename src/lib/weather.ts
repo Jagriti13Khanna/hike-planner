@@ -150,7 +150,7 @@ export async function fetchForecasts(
   fetchImpl: typeof fetch = fetch,
 ): Promise<DayForecast[][]> {
   if (points.length === 0) return []
-  const res = await fetchImpl(forecastUrl(points))
+  const res = await fetchImpl(forecastUrl(points), { signal: AbortSignal.timeout(20_000) })
   if (!res.ok) throw new Error(`Weather service returned ${res.status}`)
   const body = (await res.json()) as OpenMeteoResponse | OpenMeteoResponse[]
   const list = Array.isArray(body) ? body : [body]

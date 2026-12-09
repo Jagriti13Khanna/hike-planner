@@ -14,9 +14,8 @@ const weather = useWeatherStore()
 const online = useOnline()
 
 onMounted(() => weather.load(hikes.all))
-// Coming back online: refresh. Saving a hike: keep its forecast for offline use.
+// Coming back online: refresh straight away.
 watch(online, (on) => on && weather.load(hikes.all, true))
-watch(() => saved.ids, () => weather.persistSaved())
 </script>
 
 <template>
@@ -39,7 +38,7 @@ watch(() => saved.ids, () => weather.persistSaved())
 
   <p v-if="!online" class="offline" role="status">
     <AppIcon name="offline" :size="18" />
-    You're offline. Saved hikes still show their last forecast.
+    You're offline. Showing the last forecast this device saw.
   </p>
 
   <main id="main" class="wrap">

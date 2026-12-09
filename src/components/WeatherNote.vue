@@ -17,7 +17,7 @@ const when = computed(() =>
 <template>
   <div v-if="weather.status === 'error'" class="note" role="status">
     <p v-if="weather.fromCache && when">
-      Couldn't reach the weather service. Showing the forecast saved {{ when }} for hikes on your list.
+      Couldn't reach the weather service. Showing the forecast saved {{ when }}.
     </p>
     <p v-else>Couldn't reach the weather service, so forecasts aren't shown right now.</p>
     <button type="button" class="btn" @click="weather.load(hikes.all, true)">

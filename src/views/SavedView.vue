@@ -9,7 +9,7 @@ const saved = useSavedStore()
 <template>
   <h1 tabindex="-1">My list</h1>
   <p class="muted lead">
-    Hikes you've saved, with their latest forecast. They work offline too, handy at a trailhead with no signal.
+    Hikes you've saved, with their latest forecast. The list and the last forecast work offline too, handy at a trailhead with no signal.
   </p>
   <WeatherNote />
   <ul v-if="saved.list.length" class="grid" role="list">

@@ -43,8 +43,11 @@ const goodToday = computed(
       {{ store.all.length }} well-loved trails across Banff, Kananaskis and beyond, each with a 7-day mountain forecast
       and a straight answer on whether it's a good day to go.
     </p>
-    <p v-if="weather.status === 'ready'" class="pulse">
+    <p v-if="weather.status === 'ready' && goodToday > 0" class="pulse">
       <strong>{{ goodToday }}</strong> of {{ store.all.length }} look good today.
+    </p>
+    <p v-else-if="weather.status === 'ready'" class="pulse">
+      Rough day in the mountains. Open a hike to find the best day this week.
     </p>
     <svg class="ridge" viewBox="0 0 600 80" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 80 L0 58 L70 30 L120 50 L190 12 L250 44 L300 26 L360 52 L430 8 L500 46 L560 30 L600 44 L600 80Z" fill="var(--ridge-1)" />

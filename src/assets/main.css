@@ -1,0 +1,192 @@
+/* Design tokens. Light is the default; dark follows the system unless the
+   person picks a theme, which sets data-theme on <html>. */
+:root {
+  color-scheme: light;
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --surface-2: #efece4;
+  --text: #1c2421;
+  --muted: #4f5b56;
+  --border: #d6d1c4;
+  --brand: #1f5c3a;
+  --brand-ink: #ffffff;
+  --link: #1f5c3a;
+  --focus: #1a5fb4;
+  --go: #1e6b3a;
+  --go-bg: #e3f1e6;
+  --caution: #7a4b00;
+  --caution-bg: #fbefd6;
+  --nogo: #9b1c1c;
+  --nogo-bg: #fbe3e1;
+  --ridge-1: #c9d6cc;
+  --ridge-2: #9fb6a6;
+  --shadow: 0 1px 2px rgb(20 30 25 / 0.06), 0 4px 16px rgb(20 30 25 / 0.06);
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --space: 16px;
+  --max: 1080px;
+  font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+    --bg: #111614;
+    --surface: #19201d;
+    --surface-2: #212a26;
+    --text: #e7ece9;
+    --muted: #a9b5af;
+    --border: #34403a;
+    --brand: #7fcf9b;
+    --brand-ink: #0d1a12;
+    --link: #8fdca6;
+    --focus: #8ab4f8;
+    --go: #8fdca6;
+    --go-bg: #163322;
+    --caution: #f2c46b;
+    --caution-bg: #3a2c10;
+    --nogo: #ff9c93;
+    --nogo-bg: #3d1716;
+    --ridge-1: #1f2a25;
+    --ridge-2: #2b3a32;
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #111614;
+  --surface: #19201d;
+  --surface-2: #212a26;
+  --text: #e7ece9;
+  --muted: #a9b5af;
+  --border: #34403a;
+  --brand: #7fcf9b;
+  --brand-ink: #0d1a12;
+  --link: #8fdca6;
+  --focus: #8ab4f8;
+  --go: #8fdca6;
+  --go-bg: #163322;
+  --caution: #f2c46b;
+  --caution-bg: #3a2c10;
+  --nogo: #ff9c93;
+  --nogo-bg: #3d1716;
+  --ridge-1: #1f2a25;
+  --ridge-2: #2b3a32;
+  --shadow: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100dvh;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  margin: 0;
+}
+
+a {
+  color: var(--link);
+  text-underline-offset: 3px;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* h1s get programmatic focus after navigation; no ring needed for that. */
+[tabindex='-1']:focus {
+  outline: none;
+}
+
+.wrap {
+  max-width: var(--max);
+  margin-inline: auto;
+  padding-inline: var(--space);
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.btn:hover {
+  background: var(--surface-2);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: var(--brand-ink);
+  border-color: var(--brand);
+}
+
+.btn-primary:hover {
+  background: var(--brand);
+  filter: brightness(1.1);
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

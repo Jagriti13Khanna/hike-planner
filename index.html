@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en-CA">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Pick a hike in the Alberta Rockies and check whether the weather is on your side." />
+    <meta name="theme-color" content="#1f3d2b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <title>Rockies Hike Planner</title>
+    <script>
+      // Apply a saved theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('hike-planner:theme')
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <noscript>This planner needs JavaScript to load hikes and weather.</noscript>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

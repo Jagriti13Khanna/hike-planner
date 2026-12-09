@@ -6,7 +6,7 @@ const DIFFICULTIES: Difficulty[] = ['easy', 'moderate', 'hard']
 export const AREAS: Area[] = ['Banff', 'Lake Louise', 'Canmore', 'Kananaskis', 'Waterton', 'Jasper']
 const SORTS: SortKey[] = ['name', 'distance', 'elevation']
 
-const list = (v: LocationQuery[string]): string[] =>
+const list = (v: LocationQuery[string] | undefined): string[] =>
   (Array.isArray(v) ? v : [v]).flatMap((s) => (s ? s.split(',') : []))
 
 /** Read filters from the URL, ignoring anything unknown so old or edited links never break. */

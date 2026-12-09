@@ -53,7 +53,7 @@ const mapUrl = computed(() =>
       <div><dt>Distance</dt><dd>{{ hike.distanceKm }} km</dd></div>
       <div><dt>Elevation gain</dt><dd>{{ hike.elevationGainM }} m</dd></div>
       <div><dt>Time</dt><dd>~{{ hike.estHours }} h</dd></div>
-      <div><dt>Route</dt><dd class="cap">{{ hike.route.replace(/-/g, ' ') }}</dd></div>
+      <div><dt>Route</dt><dd>{{ hike.route === 'loop' ? 'Loop' : 'Out and back' }}</dd></div>
     </dl>
 
     <p class="desc">{{ hike.description }}</p>
@@ -70,7 +70,10 @@ const mapUrl = computed(() =>
           <li v-for="r in today.summary.reasons" :key="r">{{ r }}</li>
         </ul>
         <p v-if="today.summary.verdict !== 'go'" class="best">
-          <template v-if="best">
+          <template v-if="best && best.day.date === today.day.date">
+            Nothing better in the forecast this week, so today is your best bet.
+          </template>
+          <template v-else-if="best">
             Best bet this week: <strong>{{ formatDay(best.day.date) }}</strong> ({{ best.summary.headline.toLowerCase() }}).
           </template>
           <template v-else>No clearly good day in the next week. Maybe pick a sheltered, lower trail.</template>
@@ -164,9 +167,6 @@ dd {
   margin: 0;
   font-weight: 700;
   font-size: 1.1rem;
-}
-.cap {
-  text-transform: capitalize;
 }
 @media (min-width: 600px) {
   .stats {

@@ -24,7 +24,7 @@ const options: { value: ThemeChoice; label: string; icon: 'monitor' | 'sun' | 'm
   display: inline-flex;
   padding: 3px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
 }
 label {

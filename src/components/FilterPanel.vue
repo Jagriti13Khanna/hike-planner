@@ -110,7 +110,7 @@ const maxDistance = computed({
   min-height: 48px;
   padding: 0 16px 0 44px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   font-size: 1rem;
 }
@@ -156,7 +156,7 @@ legend,
   min-height: 40px;
   padding: 0 14px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   text-transform: capitalize;
   font-size: 0.925rem;
@@ -185,23 +185,28 @@ legend,
 }
 .field {
   display: grid;
-  flex: 1 1 160px;
+  flex: 1 1 140px;
+  min-width: 0;
 }
 select {
   min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
+  width: 100%;
 }
 @media (min-width: 900px) {
   .rows {
-    grid-template-columns: auto 1fr auto;
+    grid-template-columns: auto minmax(0, 1fr) minmax(0, 320px);
     align-items: start;
     gap: 24px;
   }
   .selects {
     flex-wrap: nowrap;
+  }
+  .field {
+    flex: 1 1 0;
   }
 }
 </style>

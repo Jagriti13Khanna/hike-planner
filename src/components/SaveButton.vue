@@ -30,7 +30,7 @@ const saved = useSavedStore()
   min-width: 44px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   font-weight: 600;
   cursor: pointer;

@@ -8,6 +8,8 @@
   --text: #1c2421;
   --muted: #4f5b56;
   --border: #d6d1c4;
+  /* Form controls need a 3:1 outline (WCAG 1.4.11). */
+  --control-border: #85806f;
   --brand: #1f5c3a;
   --brand-ink: #ffffff;
   --link: #1f5c3a;
@@ -40,6 +42,7 @@
     --text: #e7ece9;
     --muted: #a9b5af;
     --border: #34403a;
+    --control-border: #6b7a72;
     --brand: #7fcf9b;
     --brand-ink: #0d1a12;
     --link: #8fdca6;
@@ -64,6 +67,7 @@
   --text: #e7ece9;
   --muted: #a9b5af;
   --border: #34403a;
+  --control-border: #6b7a72;
   --brand: #7fcf9b;
   --brand-ink: #0d1a12;
   --link: #8fdca6;
@@ -148,7 +152,7 @@ select {
   min-height: 44px;
   padding: 0 16px;
   border-radius: 999px;
-  border: 1px solid var(--border);
+  border: 1px solid var(--control-border);
   background: var(--surface);
   cursor: pointer;
   text-decoration: none;

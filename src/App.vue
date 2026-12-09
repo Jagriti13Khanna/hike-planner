@@ -27,9 +27,9 @@ watch(online, (on) => on && weather.load(hikes.all, true))
         <span>Rockies Hike Planner</span>
       </RouterLink>
       <nav aria-label="Main">
-        <RouterLink to="/" class="nav-link">Hikes</RouterLink>
+        <RouterLink to="/" class="nav-link"><span class="label">Hikes</span></RouterLink>
         <RouterLink to="/saved" class="nav-link">
-          My list<span v-if="saved.ids.length" class="count"><span class="visually-hidden">, </span>{{ saved.ids.length }}<span class="visually-hidden"> saved</span></span>
+          <span class="label">My list</span><span v-if="saved.ids.length" class="count"><span class="visually-hidden">, </span>{{ saved.ids.length }}<span class="visually-hidden"> saved</span></span>
         </RouterLink>
       </nav>
       <ThemeToggle class="theme" />
@@ -123,6 +123,8 @@ nav {
 }
 .nav-link.router-link-exact-active {
   color: var(--text);
+}
+.nav-link.router-link-exact-active .label {
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 8px;

@@ -16,6 +16,7 @@ export const router = createRouter({
   ],
   scrollBehavior(to, from, saved) {
     if (saved) return saved
+    if (to.hash) return { el: to.hash, top: 128 } // e.g. /hike/ha-ling-peak#week-title
     // Filter changes on the home page only touch the query; keep the scroll position.
     if (to.path === from.path) return false
     return { top: 0 }

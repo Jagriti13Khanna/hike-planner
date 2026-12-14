@@ -107,8 +107,10 @@ scripts/make-icons.mjs   draws the PWA icons with no image dependencies
 
 ## Data and limits
 
-- Trail details are approximate and written from general knowledge for this project. Distances, elevation and
-  times vary by source and route choice.
+- Descriptions are written for this project. Distances and elevation gain were checked in December 2026 against
+  Parks Canada and Alberta Parks figures where available, and against several trail guides otherwise. Sources
+  disagree by 10–20% on many trails, so the numbers are rounded, round-trip values. Plain of Six Glaciers stops at
+  the tea house.
 - Forecasts are for the trailhead area. Summits are usually colder and windier.
 - This is a planning aid, not a safety tool. Always check official trail reports, closures, bear warnings and
   avalanche conditions before heading out.

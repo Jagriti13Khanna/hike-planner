@@ -48,7 +48,7 @@ describe('filterHikes', () => {
   it('treats max distance as inclusive', () => {
     const out = filterHikes(hikes, f({ maxDistanceKm: 4.5 }))
     expect(out.every((h) => h.distanceKm <= 4.5)).toBe(true)
-    expect(names(out)).toContain('Tunnel Mountain') // exactly 4.5 km
+    expect(names(out)).toContain('Valley of the Five Lakes') // exactly 4.5 km
   })
 
   it('combines filters with AND', () => {
